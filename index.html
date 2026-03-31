@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Creator & Dance Hub</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #1a1a2e; color: white; display: flex; flex-direction: column; align-items: center; padding: 20px; }
+        .container { background: #16213e; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); width: 100%; max-width: 500px; }
+        h1 { text-align: center; color: #0f3460; background: #e94560; padding: 10px; border-radius: 5px; }
+        input, button { width: 100%; padding: 12px; margin: 10px 0; border-radius: 5px; border: none; }
+        input { background: #0f3460; color: white; }
+        button { background: #e94560; color: white; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        button:hover { background: #ff2e63; }
+        #imageResult { width: 100%; margin-top: 20px; border-radius: 10px; display: none; }
+        .feature-tag { font-size: 0.8em; background: #4e4e4e; padding: 5px; border-radius: 3px; margin-bottom: 10px; display: inline-block; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Studio IA</h1>
+        
+        <div class="feature-tag">Módulo 1: Gerador de Imagens</div>
+        <input type="text" id="prompt" placeholder="Descreva a imagem que deseja criar...">
+        <button onclick="generateImage()">Gerar Imagem</button>
+        <img id="imageResult" src="" alt="Sua imagem aparecerá aqui">
+
+        <hr style="margin: 20px 0; border: 0.5px solid #0f3460;">
+
+        <div class="feature-tag">Módulo 2: Dance AI (Simulação)</div>
+        <p style="font-size: 0.9em; color: #999;">Para dançar, faça upload da sua foto e selecione o ritmo.</p>
+        <input type="file" id="userPhoto" accept="image/*">
+        <button onclick="alert('Conectando ao servidor de Motion Transfer...')">Processar Dança</button>
+    </div>
+
+    <script>
+        async function generateImage() {
+            const prompt = document.getElementById('prompt').value;
+            const imgElement = document.getElementById('imageResult');
+            
+            if(!prompt) return alert("Digite algo!");
+
+            // Exemplo de como seria a chamada para uma API real (ex: Stable Diffusion)
+            imgElement.style.display = "block";
+            imgElement.src = "https://socialify.git.ci/stablediffusionapi/stable-diffusion-v3/image?description=" + encodeURIComponent(prompt);
+            
+            alert("A IA está processando seu pedido: " + prompt);
+        }
+    </script>
+</body>
+</html>
